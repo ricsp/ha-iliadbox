@@ -60,7 +60,7 @@ def host_device_info(coordinator: IliadboxCoordinator, mac: str) -> DeviceInfo:
     return DeviceInfo(
         connections={(CONNECTION_NETWORK_MAC, mac)},
         default_name=host_display_name(host, mac),
-        default_manufacturer=host.get("vendor_name") or None,
+        manufacturer=host.get("vendor_name") or None,
         default_model=host.get("host_type") or None,
         via_device=(DOMAIN, box_id(coordinator)),
     )
