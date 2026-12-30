@@ -57,6 +57,7 @@ async def async_setup_entry(
             for mac in new:
                 dr.async_get(hass).async_get_or_create(
                     config_entry_id=entry.entry_id,
+                    manufacturer="Acme",
                     **host_device_info(coordinator, mac),
                 )
             tracked.update(new)
